@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141420">
+<title>Nuclear Playground · Slop Game Studios</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0q3 3 0 6m3-10q6 7 0 14"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="reduce" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-2v14m6-12v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M3 4v7h7"/></symbol>
+  <symbol id="replayIcon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M2 5v6h5"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke-width="1"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+  <symbol id="ff" viewBox="0 0 24 24"><path d="m3 5 8 7-8 7zm10 0 8 7-8 7z" fill="currentColor" stroke-width="1"/></symbol>
+  <symbol id="hit" viewBox="0 0 24 24"><path d="m3 8 6 1 1-7 4 6 6-4-2 7 5 2-6 2 1 6-6-4-6 4 1-6-5-2 4-2Z"/></symbol>
+  <symbol id="hammer" viewBox="0 0 24 24"><path d="m4 7 4-4h6l-2 2 6 6 2-2 2 2-5 5-2-2 1-1-6-6-2 2zM11 9 2 18l3 3 9-9"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pointer" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v6a6 6 0 0 1-12 0zM12 7v3"/></symbol>
+</svg>
+<header>
+  <h1>
+    <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#ffb329" d="M12 1h12v2h5v3h3v4h2v4h2v9h-2v4h-3v4h-4v2h-4v2H12v-2H8v-2H5v-4H2v-4H0V12h2V8h3V5h3V3h4Z"/>
+      <path fill="#ffe05e" d="M12 1h12v2h5v3h3v5h2v8H2v-8h2V8h2V5h3V3h3Z"/>
+      <g fill="#1b1725"><path d="M4 17v-5h2V9h2V7h3l5 7-2 2v1ZM32 17v-5h-2V9h-2V7h-3l-5 7 2 2v1ZM11 29l5-8h4l5 8h-3v2h-8v-2Z"/><path d="M16 16h4v4h-4z"/></g>
+    </svg>
+    <span>NUCLEAR <b>PLAYGROUND</b></span>
+  </h1>
+  <button id="map" class="metal" aria-haspopup="dialog" title="Choose a city (M)"><svg><use href="#fold"/></svg><span id="mapName">Sunset Bay</span><svg><use href="#down"/></svg></button>
+  <nav aria-label="Game settings">
+    <button class="square metal" id="audio" title="Toggle sound (S)" aria-label="Sound"><svg><use href="#sound"/></svg></button>
+    <button class="square metal" id="help" title="How to play (?)" aria-label="How to play" aria-haspopup="dialog">?</button>
+    <button class="square metal" id="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+  </nav>
+</header>
+<main id="game">
+  <canvas id="city" tabindex="0" aria-label="City playground. Aim with arrow keys and press Enter to use the selected tool. Press question mark for instructions."></canvas>
+  <aside class="readout glass" aria-label="City damage">
+    <div class="row"><span>Destruction</span><strong id="percent">0%</strong></div>
+    <div class="meter"><div id="fill"></div></div>
+    <div class="row money"><span>Damage</span><strong id="cost">$0</strong></div>
+  </aside>
+  <div class="time glass">
+    <button id="pauseGame" title="Pause (Space)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+    <button id="rate" title="Change speed (T)" aria-label="Game speed"><svg><use href="#ff"/></svg><span>1×</span></button>
+  </div>
+  <div id="status" role="status" hidden></div>
+  <div id="hint" class="glass"><svg><use href="#pointer"/></svg><span></span></div>
+  <div id="aim" hidden><i></i></div>
+</main>
+<footer>
+  <div class="deck">
+    <div class="pair modes" role="group" aria-label="Mode">
+      <button id="destroy" class="metal" aria-pressed="true" title="Destroy (D)"><svg><use href="#hit"/></svg>Destroy</button>
+      <button id="build" class="metal" aria-pressed="false" title="Build (B)"><svg><use href="#hammer"/></svg>Build</button>
+    </div>
+    <div id="tools" role="group" aria-label="Tools"></div>
+    <div class="pair actions">
+      <button class="metal" id="replay" disabled title="Replay last disaster (V)"><svg><use href="#replayIcon"/></svg><span>Replay</span></button>
+      <button class="metal" id="resetGame" title="Rebuild your city (R)"><svg><use href="#reset"/></svg>Reset</button>
+    </div>
+  </div>
+</footer>
+<dialog id="places" aria-labelledby="placeHeading">
+  <div class="heading"><h2 id="placeHeading">Choose a city</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="mapList"></div>
+  <p>Each city remembers your edits on this device. Reset repairs the damage.</p>
+  <button class="metal" id="restore">Restore original layout</button>
+</dialog>
+<dialog id="guide" aria-labelledby="guideHeading">
+  <div class="heading"><h2 id="guideHeading">How to play</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <p><b>Destroy</b> Choose a disaster and tap the city. Hit a building near its base to send the upper floors tumbling. Try to bring down every structure, including the bridge.</p>
+  <p><b>Build</b> Place a building on either bank to replace anything in its footprint. Tap higher for taller towers. Add cars to the road or bulldoze a lot. Use Empty Shore to start fresh.</p>
+  <p><b>Replay</b> Watch the last disaster again at any speed. Reset repairs your edited city. To undo every edit, open the city menu and restore the original layout.</p>
+  <dl>
+    <dt>1 – 6</dt><dd>Select a tool</dd>
+    <dt>D / B</dt><dd>Destroy / build</dd>
+    <dt>Space / T</dt><dd>Pause / speed</dd>
+    <dt>R / V</dt><dd>Reset / replay</dd>
+    <dt>Arrows / Enter</dt><dd>Aim / use tool</dd>
+    <dt>M / S / F</dt><dd>Map / sound / fullscreen</dd>
+  </dl>
+  <label><input type="checkbox" id="steady"> Reduce camera shake</label>
+  <small>Slop Game Studios · Fictional arcade physics</small>
+</dialog>
+<script src="scenery.js"></script>
+<script src="facades.js"></script>
+<script src="city.js"></script>
+<script src="spectacle.js"></script>
+<script src="icons.js"></script>
+<script src="simulation.js"></script>
+<script src="renderer.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

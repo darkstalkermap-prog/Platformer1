@@ -2,6 +2,8 @@
 
 Deliver a letter across 100 rooftop levels in ten districts. Every level has an optional stamp. All routes are open from the beginning.
 
+Also in this repository is [Nuclear Playground](nuclear-playground/), a separate pixel-art city building and destruction sandbox. Open [its game page](nuclear-playground/index.html) from a local clone or [build a standalone copy](nuclear-playground/README.md#distribution-and-checks).
+
 ## Play
 
 Open `index.html` in a modern browser with JavaScript enabled. The game runs offline, with no install, account, build step or external services. Keep the assets and scripts beside the page. For a portable copy, run `node build.cjs` and open the resulting `Paper-Route.html`.
